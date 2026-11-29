@@ -367,7 +367,19 @@ export default function AdminSalasPage() {
 
       {/* Modal: nueva sala */}
       {salaModal && cineActivo && (
-        <div className="admin-modal-backdrop" onClick={() => setSalaModal(false)}>
+        <div
+          className="admin-modal-backdrop"
+          role="button"
+          tabIndex={0}
+          aria-label="Cerrar ventana"
+          onClick={() => setSalaModal(false)}
+          onKeyDown={(e) => {
+            if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+              e.preventDefault();
+              setSalaModal(false);
+            }
+          }}
+        >
           <div className="admin-modal-content" onClick={(e) => e.stopPropagation()}>
             <div className="admin-modal-header">
               <h2 className="admin-modal-title">{salaEnEdicion ? 'Editar sala' : 'Nueva Sala'} para {cineActivo.name}</h2>
