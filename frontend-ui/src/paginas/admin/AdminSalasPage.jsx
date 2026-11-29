@@ -418,8 +418,9 @@ export default function AdminSalasPage() {
                 </div>
 
                 <div className="admin-form-group">
-                  <label className="admin-label">Precio Mínimo por Entrada (€)</label>
+                  <label className="admin-label" htmlFor="sala-precio-minimo">Precio Mínimo por Entrada (€)</label>
                   <input
+                    id="sala-precio-minimo"
                     type="number"
                     className="admin-input"
                     min={0}
