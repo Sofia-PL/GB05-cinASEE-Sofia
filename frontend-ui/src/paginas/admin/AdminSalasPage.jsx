@@ -390,8 +390,9 @@ export default function AdminSalasPage() {
 
             <form onSubmit={handleGuardarSala}>
               <div className="admin-form-group">
-                <label className="admin-label">Nombre de la Sala *</label>
+                <label className="admin-label" htmlFor="sala-nombre">Nombre de la Sala *</label>
                 <input
+                  id="sala-nombre"
                   type="text"
                   className="admin-input"
                   required
