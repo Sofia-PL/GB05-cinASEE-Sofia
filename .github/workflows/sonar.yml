@@ -44,7 +44,7 @@ jobs:
       - name: Tests y cobertura del frontend
         working-directory: frontend-ui
         run: |
-          npm ci
+          npm ci --ignore-scripts
           npm run test:coverage
 
       - name: Análisis SonarCloud
