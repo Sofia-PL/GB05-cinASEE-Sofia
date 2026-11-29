@@ -34,6 +34,19 @@ jobs:
             echo "::endgroup::"
           done
 
+      - name: Configurar Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend-ui/package-lock.json
+
+      - name: Tests y cobertura del frontend
+        working-directory: frontend-ui
+        run: |
+          npm ci --ignore-scripts
+          npm run test:coverage
+
       - name: Análisis SonarCloud
         uses: SonarSource/sonarqube-scan-action@v8.5.1
         env:

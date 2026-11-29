@@ -6,7 +6,7 @@ import { apiFetch } from './http';
 
 /** GET /v1/reservations/shows/{showId}/seats (público) -> butacas ocupadas (HELD/SOLD) */
 export function obtenerButacasOcupadas(showId) {
-  return apiFetch(`/v1/reservations/shows/${showId}/seats`);
+  return apiFetch(`/v1/reservations/shows/${encodeURIComponent(showId)}/seats`);
 }
 
 /**
@@ -24,12 +24,12 @@ export function misReservas(token) {
 
 /** GET /v1/reservations/{id} */
 export function obtenerReserva(reservationId, token) {
-  return apiFetch(`/v1/reservations/${reservationId}`, { token });
+  return apiFetch(`/v1/reservations/${encodeURIComponent(reservationId)}`, { token });
 }
 
 /** DELETE /v1/reservations/{id} -> cancela antes de pagar y libera las butacas */
 export function cancelarReserva(reservationId, token) {
-  return apiFetch(`/v1/reservations/${reservationId}`, { method: 'DELETE', token });
+  return apiFetch(`/v1/reservations/${encodeURIComponent(reservationId)}`, { method: 'DELETE', token });
 }
 
 /**
@@ -37,7 +37,7 @@ export function cancelarReserva(reservationId, token) {
  * -> { url, fields: { Ds_SignatureVersion, Ds_MerchantParameters, Ds_Signature }, order, amount, paymentDeadline }
  */
 export function iniciarPagoRedsys(reservationId, token) {
-  return apiFetch(`/v1/reservations/${reservationId}/payment/redsys`, { method: 'POST', token });
+  return apiFetch(`/v1/reservations/${encodeURIComponent(reservationId)}/payment/redsys`, { method: 'POST', token });
 }
 
 /**
@@ -46,7 +46,7 @@ export function iniciarPagoRedsys(reservationId, token) {
  * -> { reservationId, status, totalAmount, currency, paymentReference, tickets: [...] }
  */
 export function confirmarPagoRedsys(reservationId, parametrosRedsys, token) {
-  return apiFetch(`/v1/reservations/${reservationId}/payment/redsys/confirm`, {
+  return apiFetch(`/v1/reservations/${encodeURIComponent(reservationId)}/payment/redsys/confirm`, {
     method: 'POST',
     body: parametrosRedsys,
     token,

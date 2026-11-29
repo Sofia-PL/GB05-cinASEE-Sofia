@@ -7,5 +7,14 @@ export default defineConfig({
   server: {
     port: 3000,
     host: true
+  },
+  test: {
+    include: ['tests/**/*.test.js'],
+    coverage: {
+      provider: 'v8',
+      reporter: ['text', 'lcov'],
+      reportsDirectory: 'coverage',
+      include: ['src/api/**']
+    }
   }
 })
