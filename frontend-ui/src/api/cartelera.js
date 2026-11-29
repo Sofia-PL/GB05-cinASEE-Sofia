@@ -11,7 +11,7 @@ export function obtenerPeliculas() {
 
 /** GET /api/v1/movies/{id} (público) */
 export function obtenerPelicula(movieId) {
-  return apiFetch(`/api/v1/movies/${movieId}`);
+  return apiFetch(`/api/v1/movies/${encodeURIComponent(movieId)}`);
 }
 
 /**
@@ -29,7 +29,7 @@ export function obtenerSalas(token) {
 
 /** GET /api/v1/rooms/{id} (requiere token) -> filas y columnas de la sala */
 export function obtenerSala(roomId, token) {
-  return apiFetch(`/api/v1/rooms/${roomId}`, { token });
+  return apiFetch(`/api/v1/rooms/${encodeURIComponent(roomId)}`, { token });
 }
 
 /* ---------------------------------------------------------
@@ -44,7 +44,7 @@ export function obtenerCines() {
 
 /** PUT /api/v1/cinemas/{id} · body { name, address, city, phone } */
 export function actualizarCine(cinemaId, datos, token) {
-  return apiFetch(`/api/v1/cinemas/${cinemaId}`, { method: 'PUT', body: datos, token });
+  return apiFetch(`/api/v1/cinemas/${encodeURIComponent(cinemaId)}`, { method: 'PUT', body: datos, token });
 }
 
 /** POST /api/v1/cinemas · body { name, address, city, phone } */
@@ -54,7 +54,7 @@ export function crearCine(datos, token) {
 
 /** DELETE /api/v1/cinemas/{id} */
 export function eliminarCine(cinemaId, token) {
-  return apiFetch(`/api/v1/cinemas/${cinemaId}`, { method: 'DELETE', token });
+  return apiFetch(`/api/v1/cinemas/${encodeURIComponent(cinemaId)}`, { method: 'DELETE', token });
 }
 
 /** GET /api/v1/movies?inShowcase=true (público) -> películas con sesiones futuras no canceladas */
@@ -69,12 +69,12 @@ export function crearPelicula(datos, token) {
 
 /** PUT /api/v1/movies/{id} (mismos campos que al crear) */
 export function actualizarPelicula(movieId, datos, token) {
-  return apiFetch(`/api/v1/movies/${movieId}`, { method: 'PUT', body: datos, token });
+  return apiFetch(`/api/v1/movies/${encodeURIComponent(movieId)}`, { method: 'PUT', body: datos, token });
 }
 
 /** DELETE /api/v1/movies/{id} */
 export function eliminarPelicula(movieId, token) {
-  return apiFetch(`/api/v1/movies/${movieId}`, { method: 'DELETE', token });
+  return apiFetch(`/api/v1/movies/${encodeURIComponent(movieId)}`, { method: 'DELETE', token });
 }
 
 /** GET /api/v1/rooms?cinemaId= (requiere token) -> salas de un cine */
@@ -89,12 +89,12 @@ export function crearSala(datos, token) {
 
 /** PUT /api/v1/rooms/{id} · body { cinemaId, name, roomType, rowsCount, columnsCount, wheelchairAccessible, basePrice } */
 export function actualizarSala(roomId, datos, token) {
-  return apiFetch(`/api/v1/rooms/${roomId}`, { method: 'PUT', body: datos, token });
+  return apiFetch(`/api/v1/rooms/${encodeURIComponent(roomId)}`, { method: 'PUT', body: datos, token });
 }
 
 /** DELETE /api/v1/rooms/{id} */
 export function eliminarSala(roomId, token) {
-  return apiFetch(`/api/v1/rooms/${roomId}`, { method: 'DELETE', token });
+  return apiFetch(`/api/v1/rooms/${encodeURIComponent(roomId)}`, { method: 'DELETE', token });
 }
 
 /** GET /api/v1/sessions (público, sin filtros) -> todas las sesiones */
@@ -114,7 +114,7 @@ export function crearSesionesLote(datos, token) {
 
 /** PATCH /api/v1/sessions/{id} · body { roomId?, startTime?, status? } */
 export function actualizarSesion(sessionId, cambios, token) {
-  return apiFetch(`/api/v1/sessions/${sessionId}`, { method: 'PATCH', body: cambios, token });
+  return apiFetch(`/api/v1/sessions/${encodeURIComponent(sessionId)}`, { method: 'PATCH', body: cambios, token });
 }
 
 /** Estados de una sesión en Cartelera. Reservas solo vende las que están A_LA_VENTA. */
@@ -136,12 +136,12 @@ export function fechaIso(fecha) {
 
 /** GET /api/v1/sessions/{id} (requiere token) */
 export function obtenerSesion(sessionId, token) {
-  return apiFetch(`/api/v1/sessions/${sessionId}`, { token });
+  return apiFetch(`/api/v1/sessions/${encodeURIComponent(sessionId)}`, { token });
 }
 
 /** GET /api/v1/cinemas/{id} (público) */
 export function obtenerCine(cinemaId) {
-  return apiFetch(`/api/v1/cinemas/${cinemaId}`);
+  return apiFetch(`/api/v1/cinemas/${encodeURIComponent(cinemaId)}`);
 }
 
 /** "2026-11-10T19:00:00" (LocalDateTime de Cartelera, hora local del cine) -> Date */

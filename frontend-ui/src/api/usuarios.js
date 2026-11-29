@@ -89,17 +89,17 @@ export function tokenInvitado(deviceId) {
  *   preferredGenres, phone, homeCinema, cinemaId, canReviewRoleRequests }
  */
 export function obtenerPerfil(userId, token) {
-  return apiFetch(`/v1/iam/users/${userId}`, { token });
+  return apiFetch(`/v1/iam/users/${encodeURIComponent(userId)}`, { token });
 }
 
 /** PUT /v1/iam/users/{id} · body { fullName?, preferredGenres?, phone?, homeCinema? } */
 export function actualizarPerfil(userId, datos, token) {
-  return apiFetch(`/v1/iam/users/${userId}`, { method: 'PUT', body: datos, token });
+  return apiFetch(`/v1/iam/users/${encodeURIComponent(userId)}`, { method: 'PUT', body: datos, token });
 }
 
 /** GET /v1/iam/users/{id}/history -> [{ reservationId, movieId, purchaseDate, amount }] */
 export function obtenerHistorial(userId, token) {
-  return apiFetch(`/v1/iam/users/${userId}/history`, { token });
+  return apiFetch(`/v1/iam/users/${encodeURIComponent(userId)}/history`, { token });
 }
 
 /** POST /v1/iam/role-requests -> crea una solicitud de rol */
@@ -126,7 +126,7 @@ export function obtenerSolicitudesRol(filtros = {}, token) {
 
 /** PATCH /v1/iam/role-requests/{id} -> aprobar o rechazar */
 export function revisarSolicitudRol(requestId, datos, token) {
-  return apiFetch(`/v1/iam/role-requests/${requestId}`, {
+  return apiFetch(`/v1/iam/role-requests/${encodeURIComponent(requestId)}`, {
     method: 'PATCH',
     body: datos,
     token,
@@ -135,7 +135,7 @@ export function revisarSolicitudRol(requestId, datos, token) {
 
 /** PUT /v1/iam/users/{id}/role -> asignar rol directamente por ID (solo ADMIN) */
 export function asignarRolUsuario(userId, datos, token) {
-  return apiFetch(`/v1/iam/users/${userId}/role`, {
+  return apiFetch(`/v1/iam/users/${encodeURIComponent(userId)}/role`, {
     method: 'PUT',
     body: datos,
     token,

@@ -27,5 +27,5 @@ export function obtenerTaquilla(filtros, token) {
  * -> { userId, recommendations: [{ movieId, title, matchScore, reason }] }
  */
 export function obtenerRecomendaciones(userId, token, limit = 4) {
-  return apiFetch(`/api/recommendations/users/${userId}`, { token, query: { limit } });
+  return apiFetch(`/api/recommendations/users/${encodeURIComponent(userId)}`, { token, query: { limit } });
 }
