@@ -37,11 +37,9 @@ const MAX_DIAS = 62;
 function diasEntre(inicio, fin) {
   if (!inicio || !fin || inicio > fin) return [];
   const dias = [];
-  const d = new Date(`${inicio}T12:00:00`);
   const ultimo = new Date(`${fin}T12:00:00`);
-  while (d <= ultimo && dias.length <= MAX_DIAS) {
+  for (let d = new Date(`${inicio}T12:00:00`); d <= ultimo && dias.length <= MAX_DIAS; d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1, 12)) {
     dias.push(fechaIso(d));
-    d.setDate(d.getDate() + 1);
   }
   return dias;
 }
