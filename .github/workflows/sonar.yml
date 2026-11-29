@@ -47,6 +47,10 @@ jobs:
           npm ci --ignore-scripts
           npm run test:coverage
 
+      # Sin node_modules (como en la línea base) no se ejecutan las reglas JS basadas en tipos; coverage/lcov.info se conserva.
+      - name: Análisis en las mismas condiciones que la línea base
+        run: rm -rf frontend-ui/node_modules
+
       - name: Análisis SonarCloud
         uses: SonarSource/sonarqube-scan-action@v8.5.1
         env:
